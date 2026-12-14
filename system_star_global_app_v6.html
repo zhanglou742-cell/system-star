@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SYSTEM STAR">
+<link rel="apple-touch-icon" id="appleTouchIconLink" href="">
+<link rel="manifest" id="pwaManifestLink" href="">
+
+<title>SYSTEM STAR — GLOBAL EDITION</title>
+<style>
+:root{
+  --bg:#070512;
+  --panel:#130d29;
+  --line:#5b21b6;
+  --purple:#b86bff;
+  --purple-bright:#e0b0ff;
+  --violet:#7c3aed;
+  --muted:#b79ed9;
+  --green:#4ade80;
+  --red:#fb7185;
+  --gold:#facc15;
+  --cyan:#38bdf8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at top,#2b1055,#070512 65%),
+    repeating-linear-gradient(0deg,rgba(184,107,255,0.03) 0px,rgba(184,107,255,0.03) 1px,transparent 1px,transparent 4px);
+  color:#f5ecff;
+  font:14px "Segoe UI",Arial,sans-serif;
+  min-height:100vh;
+}
+
+/* Hologram Purple Effects */
+.holo{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(42,18,82,0.78),rgba(15,8,33,0.9));
+  border:1px solid rgba(192,132,252,0.42);
+  box-shadow:
+    0 0 18px rgba(139,92,246,0.22),
+    inset 0 0 16px rgba(192,132,252,0.08);
+  backdrop-filter:blur(8px);
+}
+.holo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  pointer-events:none;
+}
+.holo::after{
+  content:"";
+  position:absolute;
+  top:-120%;
+  left:-60%;
+  width:220%;
+  height:70%;
+  background:linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(216,180,254,0.14) 50%,
+    transparent 65%
+  );
+  animation:holoSweep 6s infinite linear;
+  pointer-events:none;
+}
+@keyframes holoSweep{
+  0%{transform:translateY(-40%) translateX(-10%)}
+  100%{transform:translateY(260%) translateX(10%)}
+}
+
+header{
+  padding:14px 5%;
+  border-bottom:1px solid rgba(192,132,252,0.38);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:rgba(13,6,28,0.9);
+  backdrop-filter:blur(10px);
+  box-shadow:0 4px 25px rgba(124,58,237,0.25);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--purple-bright);
+  text-shadow:0 0 12px #a855f7,0 0 28px rgba(168,85,247,0.65);
+}
+small,.muted{color:var(--muted)}
+button{
+  background:linear-gradient(135deg,rgba(88,28,135,0.65),rgba(30,12,64,0.85));
+  color:#f5e8ff;
+  border:1px solid rgba(192,132,252,0.45);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .2s ease;
+  position:relative;
+  z-index:1;
+  font-weight:600;
+}
+button:hover:not(:disabled){
+  border-color:var(--purple-bright);
+  box-shadow:0 0 14px rgba(192,132,252,0.55),inset 0 0 8px rgba(192,132,252,0.2);
+  transform:translateY(-1px);
+}
+button:disabled{opacity:.38;cursor:not-allowed}
+
+nav{
+  display:flex;
+  gap:6px;
+  overflow:auto;
+  padding:11px 5%;
+  background:rgba(16,8,34,0.88);
+  border-bottom:1px solid rgba(168,85,247,0.22);
+}
+nav button{white-space:nowrap;font-size:13px}
+nav button.active{
+  background:linear-gradient(135deg,#6d28d9,#a855f7);
+  border-color:#f3e8ff;
+  color:#fff;
+  box-shadow:0 0 16px rgba(168,85,247,0.7);
+}
+
+main{max-width:1240px;margin:auto;padding:20px 5% 60px}
+.page{display:none}.page.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+h1{
+  font-size:26px;
+  margin:12px 0;
+  color:var(--purple-bright);
+  text-shadow:0 0 16px rgba(168,85,247,0.55);
+  letter-spacing:1.5px;
+}
+h2{font-size:18px;color:#ead6ff;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border-radius:14px;padding:18px;margin-bottom:14px}
+.stat{
+  font-size:25px;
+  font-weight:bold;
+  color:var(--purple-bright);
+  margin-top:8px;
+  text-shadow:0 0 12px rgba(192,132,252,0.45);
+}
+.hp-infinite{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:28px;
+  font-weight:900;
+  color:#f0abfc;
+  text-shadow:0 0 14px #d946ef,0 0 28px rgba(217,70,239,0.7);
+  margin-top:7px;
+}
+.inf-icon{width:34px;height:20px;filter:drop-shadow(0 0 8px #e879f9)}
+.tag{
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:6px;
+  background:rgba(139,92,246,0.22);
+  border:1px solid rgba(192,132,252,0.35);
+  color:var(--purple-bright);
+  font-size:11px;
+  letter-spacing:1px;
+}
+.tag.cursed{background:rgba(190,18,60,0.28);border-color:rgba(251,113,133,0.55);color:#fda4af}
+.tag.online{background:rgba(22,163,74,0.25);border-color:rgba(74,222,128,0.55);color:#86efac}
+.tag.cyan{background:rgba(14,165,233,0.25);border-color:rgba(56,189,248,0.55);color:#7dd3fc}
+
+.bar{
+  height:10px;
+  background:rgba(24,12,48,0.9);
+  border:1px solid rgba(168,85,247,0.3);
+  border-radius:20px;
+  overflow:hidden;
+  margin:9px 0;
+}
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#7e22ce,#c084fc,#e879f9);
+  box-shadow:0 0 10px rgba(192,132,252,0.7);
+  width:0%;
+  transition:width .3s ease;
+}
+.bar.inf-bar span{
+  width:100% !important;
+  background:linear-gradient(90deg,#9333ea,#e879f9,#c084fc,#9333ea);
+  background-size:200% 100%;
+  animation:infPulse 2.5s linear infinite;
+}
+@keyframes infPulse{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+.item{
+  padding:12px 0;
+  border-bottom:1px solid rgba(168,85,247,0.22);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.item:last-child{border:0}
+.item p{margin:4px 0;color:var(--muted);font-size:12px}
+.reward{color:var(--green);font-size:12px;font-weight:600}
+.gold-text{color:var(--gold);font-weight:bold}
+.primary{background:linear-gradient(135deg,#7e22ce,#a855f7);border-color:#e9d5ff;color:#fff}
+.success{background:linear-gradient(135deg,#15803d,#22c55e);border-color:#bbf7d0;color:#fff}
+.danger{border-color:#be123c;color:#fda4af;background:rgba(136,19,55,0.35)}
+footer{text-align:center;color:#9578c4;padding:25px;letter-spacing:1px}
+
+input.qty-input, input.text-input, select.text-input{
+  background:rgba(15,7,32,0.92);
+  color:#fff;
+  border:1px solid rgba(192,132,252,0.5);
+  padding:8px 10px;
+  border-radius:7px;
+  font-weight:600;
+}
+input.qty-input{width:68px;text-align:center}
+input[type="file"]{background:rgba(15,7,32,0.9);color:white;border:1px solid var(--line);padding:10px;border-radius:7px;max-width:100%}
+.qty-box{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.qty-btn{padding:6px 10px;font-size:12px}
+.inv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inv-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.market-banner{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  padding:14px 18px;border-radius:12px;margin-bottom:16px;
+}
+.timer-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;
+  background:rgba(126,34,206,0.35);border:1px solid rgba(216,180,254,0.5);
+  color:#f3e8ff;font-weight:bold;font-size:13px;
+}
+
+/* Profile & Avatar */
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mini-profile{
+  display:flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:999px;
+  background:rgba(88,28,135,0.45);border:1px solid rgba(192,132,252,0.45);cursor:pointer;
+}
+.mini-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #e879f9;background:#1e0b3b}
+.profile-box{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.avatar-wrapper{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:130px}
+.profile-avatar{
+  width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #c084fc;
+  box-shadow:0 0 22px rgba(192,132,252,0.65);background:#1a0b36;
+}
+.profile-fields{flex:1;min-width:240px;display:grid;gap:10px}
+.field-row{display:flex;flex-direction:column;gap:4px}
+.switch-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(168,85,247,0.2);
+}
+.switch-row:last-child{border-bottom:0}
+.switch-row input[type="checkbox"]{width:18px;height:18px;accent-color:#a855f7;cursor:pointer}
+.auto-bar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:10px;
+  background:rgba(24,10,52,0.65);border:1px solid rgba(192,132,252,0.3);margin-bottom:14px;
+}
+
+/* Global Chat & Social */
+.chat-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:860px){.chat-layout{grid-template-columns:1fr}}
+.chat-box{
+  height:420px;
+  overflow-y:auto;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(10,5,24,0.85);
+  border:1px solid rgba(192,132,252,0.3);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.chat-msg{
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(46,16,101,0.55);
+  border:1px solid rgba(192,132,252,0.28);
+}
+.chat-msg.me{
+  background:rgba(109,40,217,0.45);
+  border-color:rgba(232,121,249,0.55);
+}
+.chat-msg.gift{
+  background:linear-gradient(135deg,rgba(120,53,15,0.45),rgba(88,28,135,0.6));
+  border-color:rgba(250,204,21,0.65);
+}
+.chat-msg-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;
+}
+.chat-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chat-actions button{padding:4px 8px;font-size:11px}
+
+/* Ranking Table */
+.rank-table{width:100%;border-collapse:collapse;margin-top:10px}
+.rank-table th,.rank-table td{
+  padding:11px 10px;text-align:left;border-bottom:1px solid rgba(168,85,247,0.22);
+}
+.rank-table th{color:var(--purple-bright);font-size:12px;letter-spacing:1px}
+.rank-row-me{background:rgba(168,85,247,0.22);font-weight:bold}
+
+/* Video & Voice Call Overlay */
+.call-modal{
+  position:fixed;inset:0;background:rgba(5,2,15,0.92);backdrop-filter:blur(12px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.call-modal.active{display:flex}
+.call-window{
+  width:100%;max-width:760px;border-radius:18px;padding:20px;text-align:center;
+}
+.video-stage{
+  position:relative;width:100%;height:340px;background:#0a0418;border-radius:14px;
+  border:1px solid rgba(192,132,252,0.5);overflow:hidden;margin:14px 0;
+  display:flex;align-items:center;justify-content:center;
+}
+.remote-avatar-pulse{
+  width:115px;height:115px;border-radius:50%;border:3px solid #e879f9;
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  background:radial-gradient(circle,#7e22ce,#1e093b);
+  box-shadow:0 0 30px rgba(217,70,239,0.7);
+  animation:pulseRing 1.8s infinite;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(217,70,239,0.7)}
+  70%{box-shadow:0 0 0 24px rgba(217,70,239,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,70,239,0)}
+}
+#localVideoEl{
+  position:absolute;bottom:12px;right:12px;width:150px;height:110px;
+  border-radius:10px;border:2px solid #c084fc;object-fit:cover;background:#000;
+  transform:scaleX(-1);
+}
+.call-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+
+/* Modal Gift / Share */
+.popup-modal{
+  position:fixed;inset:0;background:rgba(5,2,15,0.85);z-index:90;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.popup-modal.active{display:flex}
+.popup-box{width:100%;max-width:440px;border-radius:14px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">SYSTEM STAR</div>
+  <small>GLOBAL AWAKENING NETWORK · UNIVERSAL SYSTEM</small>
+ </div>
+ <div class="header-right">
+  <span class="tag online" id="globalOnlineBadge">🌐 GLOBAL ONLINE: 14.892 HUNTERS</span>
+  <div class="mini-profile" onclick="openTab('settings')" title="Buka Profil & Keamanan">
+   <img id="headerAvatar" class="mini-avatar" alt="Avatar">
+   <span id="headerPlayerName" style="font-weight:bold;font-size:12px">PLAYER</span>
+   <span id="headerFlag" style="font-size:14px">🇮🇩</span>
+  </div>
+  <span class="tag" id="rankTop">RANK E</span>
+  <span id="clock"></span>
+ </div>
+</header>
+
+<nav id="nav">
+ <button class="active" data-page="dashboard">Dashboard</button>
+ <button data-page="quests">Quest Center</button>
+ <button data-page="dungeon">Dungeon</button>
+ <button data-page="boss">Boss Battle</button>
+ <button data-page="skills">Skill Tree</button>
+ <button data-page="status">Status</button>
+ <button data-page="inventory">Inventory</button>
+ <button data-page="shop">Marketplace</button>
+ <button data-page="globalchat">🌐 Global Chat & Call</button>
+ <button data-page="guild">🛡️ Guild</button>
+ <button data-page="friends">👥 Teman</button>
+ <button data-page="ranking">🏆 Ranking Negara</button>
+ <button data-page="npc">NPC</button>
+ <button data-page="achievements">Achievement</button>
+ <button data-page="calendar">History</button>
+ <button data-page="settings">Settings</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+ <div class="inv-header">
+  <div>
+   <h1>WELCOME, <span id="dashPlayerName">PLAYER</span> <span id="dashFlag">🇮🇩</span>.</h1>
+   <p class="muted">Semua manusia di seluruh dunia telah terhubung ke jaringan <b>SYSTEM STAR</b> yang sama.</p>
+  </div>
+  <button class="primary" onclick="openShareSystemModal()">🔗 UNDANG & BAGIKAN SYSTEM KE SEMUA ORANG</button>
+ </div>
+
+ <div class="grid">
+  <div class="card holo"><small>PLAYER LEVEL</small><div class="stat" id="level">1</div><small id="expText">0 / 100 EXP</small><div class="bar"><span id="expBar"></span></div></div>
+  <div class="card holo"><small>GOLD</small><div class="stat gold-text" id="gold">10.000</div><small>Mata uang sistem global</small></div>
+  <div class="card holo"><small>RANK</small><div class="stat" id="rank">E</div><small id="rankInfo">Lv 20 → Rank F</small></div>
+  <div class="card holo"><small>SKILL POINT</small><div class="stat" id="sp">0</div><small>Poin kemampuan</small></div>
+ </div>
+
+ <div class="grid">
+  <div class="card holo">
+   <small>HP (IMMORTAL / TAK TERBATAS)</small>
+   <div class="hp-infinite" id="hp">
+    <svg class="inf-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <path d="M18.5 7C11.6 7 6 11.03 6 16C6 20.97 11.6 25 18.5 25C24.5 25 28.5 20.5 32 16C35.5 11.5 39.5 7 45.5 7C52.4 7 58 11.03 58 16C58 20.97 52.4 25 45.5 25C39.5 25 35.5 20.5 32 16C28.5 11.5 24.5 7 18.5 7Z" stroke="#f0abfc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>∞ UNLIMITED</span>
+   </div>
+   <div class="bar inf-bar"><span id="hpBar"></span></div>
+  </div>
+  <div class="card holo"><small>STAMINA</small><div class="stat" id="stamina">100</div><div class="bar"><span id="staminaBar"></span></div></div>
+  <div class="card holo"><small>MANA (DAPAT DITAMBAH TANPA BATAS)</small><div class="stat" id="mana">50 / 50</div><div class="bar"><span id="manaBar"></span></div></div>
+ </div>
+
+ <div class="card holo">
+  <div class="inv-header">
+   <h2>ACTIVE QUEST (ROTASI 1 JAM)</h2>
+   <span class="timer-badge" id="dashResetTimer">Reset dalam: 59:59</span>
+  </div>
+  <div id="dashQuest"></div>
+ </div>
+ <div class="card holo"><h2>SYSTEM STAR GLOBAL ANNOUNCEMENT</h2><p id="announcement">Selamat datang di SYSTEM STAR Global Network. Semua orang memiliki akses ke sistem yang sama!</p></div>
+
+<div class="card holo" id="pwaInstallCard" style="margin-top:14px">
+ <div class="inv-header">
+  <div>
+   <span class="tag online">INSTALLABLE APP (PWA)</span>
+   <h2 style="margin-top:8px">📲 PASANG KE BERANDA HP & BAGIKAN</h2>
+   <p class="muted" style="margin:4px 0 0;font-size:12px">
+    Gunakan tombol di bawah untuk melihat panduan pasang ikon aplikasi ke layar utama HP (Android & iPhone) atau bagikan akses SYSTEM STAR ke orang lain.
+   </p>
+  </div>
+  <div class="inv-actions">
+   <button class="success" id="directInstallBtn" onclick="triggerPwaInstall()">⬇️ INSTALL APLIKASI</button>
+   <button onclick="openInstallGuideModal()">📱 CARA PASANG DI HP</button>
+   <button class="primary" onclick="openShareSystemModal()">🔗 BAGIKAN</button>
+  </div>
+ </div>
+</div>
+
+</section>
+
+<!-- QUESTS -->
+<section id="quests" class="page">
+ <div class="inv-header">
+  <div>
+   <h1>QUEST CENTER</h1>
+   <p class="muted">Misi di-reset otomatis setiap <b>1 jam sekali</b> dengan daftar misi berbeda-beda! Hadiah minimal 1.000 EXP & 10.000 Gold.</p>
+  </div>
+  <div class="inv-actions">
+   <span class="timer-badge" id="questResetTimer">Reset dalam: 59:59</span>
+   <button onclick="forceRotateMissions()">GANTI MISI SEKARANG</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card holo"><span class="tag">HOURLY / DAILY</span><h2>Misi Rutin</h2><div id="daily"></div></div>
+  <div class="card holo"><span class="tag">WEEKLY</span><h2>Misi Mingguan</h2><div id="weekly"></div></div>
+  <div class="card holo"><span class="tag">SIDE QUEST</span><h2>Misi Sampingan</h2><div id="side"></div></div>
+  <div class="card holo"><span class="tag">LEGENDARY</span><h2>Misi Legendaris</h2><div id="legendary"></div></div>
+ </div>
+</section>
+
+<!-- DUNGEON -->
+<section id="dungeon" class="page">
+ <h1>DUNGEON GATE</h1><p class="muted">Masuki dungeon melalui tantangan bertahap dengan hadiah besar.</p>
+ <div class="grid" id="dungeonList"></div>
+</section>
+
+<!-- BOSS -->
+<section id="boss" class="page">
+ <h1>BOSS BATTLE</h1><p class="muted">Kalahkan boss untuk meraih EXP dan Gold tingkat tinggi.</p>
+ <div class="grid" id="bossList"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="page">
+ <h1>SKILL TREE</h1><p>Skill point tersedia: <b id="skillPoints">0</b></p>
+ <div class="grid" id="skillList"></div>
+</section>
+
+<!-- STATUS -->
+<section id="status" class="page">
+ <h1>PLAYER STATUS</h1>
+ <p class="muted">Gunakan status point untuk mengembangkan karakter secara manual maupun otomatis sekali klik.</p>
+ <div class="card holo">
+  <div class="inv-header">
+   <h2>ATTRIBUTE POINT: <span id="points" class="gold-text">0</span></h2>
+   <span class="tag">AUTO DISTRIBUTION READY</span>
+  </div>
+  <div class="auto-bar">
+   <button class="primary" id="autoBalanceBtn" onclick="autoDistribute('balanced')">⚡ BAGI RATA SEMUA</button>
+   <button id="autoWarriorBtn" onclick="autoDistribute('warrior')">⚔️ FOKUS FISIK (STR/VIT/AGI)</button>
+   <button id="autoMageBtn" onclick="autoDistribute('mage')">🔮 FOKUS SIHIR (INT/WIS/LUK)</button>
+   <button id="autoRandomBtn" onclick="autoDistribute('random')">🎲 BAGI ACAK SEMUA</button>
+  </div>
+  <div id="attributeList"></div>
+ </div>
+ <div class="card holo">
+  <h2>PLAYER PROFILE & TABEL RANK</h2>
+  <p>Nama Hunter: <b id="profileNameStatus"></b></p>
+  <p>Negara Asal: <b id="profileCountryStatus"></b></p>
+  <p>Guild: <b id="profileGuildStatus"></b></p>
+  <p>Level: <b id="profileLevel"></b></p>
+  <p>Rank Saat Ini: <b id="profileRank"></b></p>
+  <p>HP: <b>∞ (Tak Terbatas)</b> · Mana: <b id="profileMana"></b></p>
+  <p>Total quest selesai: <b id="completed"></b></p>
+  <p>Streak: <b id="streak"></b> hari</p>
+  <hr style="border-color:rgba(168,85,247,0.25);margin:12px 0">
+  <small class="muted">
+   <b>Skala Rank SYSTEM STAR:</b><br>
+   Lv 1–19: <b>E</b> · Lv 20–29: <b>F</b> · Lv 30–39: <b>D</b> · Lv 40–49: <b>C</b> · Lv 50–69: <b>B</b> · Lv 70–99: <b>A</b> · Lv 100–109: <b>S</b> · Lv 110–149: <b>SS</b> · Lv 150–199: <b>SSS</b> · Lv 200–249: <b>EX</b> · Lv 250–299: <b>MYTHIC</b> · Lv 300–399: <b>TRANSCENDENT</b> · Lv 400–499: <b>CELESTIAL</b> · Lv 500+: <b>STAR MONARCH</b>
+  </small>
+ </div>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="page">
+ <h1>INVENTORY</h1>
+ <p class="muted">Gunakan item sendiri atau kirimkan ke pemain lain / teman di seluruh dunia.</p>
+ <div class="card holo">
+  <div class="inv-header">
+   <h2>DAFTAR ITEM</h2>
+   <div class="inv-actions">
+    <button onclick="openGiftModal('')">🎁 KIRIM ITEM KE PEMAIN</button>
+    <button class="primary" id="useAllBtn" onclick="useAllItems()">PAKAI SEMUA ITEM</button>
+   </div>
+  </div>
+  <div id="inventoryList"></div>
+ </div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="shop" class="page">
+ <h1>MARKETPLACE</h1>
+ <div class="market-banner holo">
+  <div>
+   <small>SALDO KAMU SAAT INI</small>
+   <div style="font-size:22px;font-weight:900;margin-top:4px" class="gold-text">💰 <span id="marketGold">10.000</span> GOLD</div>
+  </div>
+  <div class="muted" style="text-align:right">
+   Pilih jumlah item yang ingin dibeli (termasuk ramuan penurun level).<br>
+   <small>Sisa Gold setelah pembelian langsung dihitung pada setiap kartu item.</small>
+  </div>
+ </div>
+ <div class="grid" id="shopList"></div>
+</section>
+
+<!-- GLOBAL CHAT & VOICE/VIDEO CALL -->
+<section id="globalchat" class="page">
+ <div class="inv-header">
+  <div>
+   <h1>🌐 GLOBAL CHAT & WORLD COMMUNICATION</h1>
+   <p class="muted">Terhubung dengan Hunter di seluruh dunia. Kirim pesan, permintaan pertemanan, kirim item, hingga panggilan suara & video call.</p>
+  </div>
+  <div class="inv-actions">
+   <select id="chatChannelSelect" class="text-input" onchange="renderGlobalChat()">
+    <option value="ALL">🌍 Saluran Dunia (Global)</option>
+    <option value="COUNTRY">🏳️ Saluran Negara Saya</option>
+    <option value="GUILD">🛡️ Saluran Guild</option>
+   </select>
+   <button class="success" onclick="startGlobalCall('video', 'Global Room #1', '🌍')">📹 GLOBAL VIDEO ROOM</button>
+  </div>
+ </div>
+
+ <div class="chat-layout">
+  <div class="card holo">
+   <div id="chatMessages" class="chat-box"></div>
+   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <input id="chatInput" class="text-input" style="flex:1;min-width:200px" type="text" placeholder="Ketik pesan ke seluruh dunia..." onkeydown="if(event.key==='Enter')sendGlobalMessage()">
+    <button class="primary" onclick="sendGlobalMessage()">KIRIM PESAN</button>
+    <button onclick="openGiftModal('')">🎁 KIRIM ITEM</button>
+   </div>
+  </div>
+
+  <div class="card holo">
+   <h2>HUNTER AKTIF DI DUNIA</h2>
+   <p class="muted" style="font-size:12px">Klik aksi untuk menambah teman, kirim item, telepon, atau video call langsung.</p>
+   <div id="worldHuntersList"></div>
+  </div>
+ </div>
+</section>
+
+<!-- GUILD SYSTEM -->
+<section id="guild" class="page">
+ <div class="inv-header">
+  <div>
+   <h1>🛡️ GUILD SYSTEM</h1>
+   <p class="muted">Bergabung dengan Guild global atau dirikan Guild milikmu sendiri untuk berkolaborasi dengan pemain lain.</p>
+  </div>
+ </div>
+
+ <div id="myGuildCard" class="card holo"></div>
+
+ <div class="card holo">
+  <h2>DIRIKAN GUILD BARU (Biaya: 5.000 Gold)</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+   <input id="newGuildName" class="text-input" placeholder="Nama Guild (misal: Shadow Monarchs)">
+   <input id="newGuildTag" class="text-input" maxlength="5" style="width:110px" placeholder="Tag [SM]">
+   <input id="newGuildMotto" class="text-input" style="flex:1;min-width:200px" placeholder="Motto Guild...">
+   <button class="primary" onclick="createGuild()">BUAT GUILD</button>
+  </div>
+ </div>
+
+ <h2>DAFTAR GUILD DUNIA</h2>
+ <div class="grid" id="guildList"></div>
+</section>
+
+<!-- FRIENDS SYSTEM -->
+<section id="friends" class="page">
+ <div class="inv-header">
+  <div>
+   <h1>👥 DAFTAR TEMAN & PERMINTAAN PERTEMANAN</h1>
+   <p class="muted">Kelola teman dari seluruh dunia, kirim hadiah item, atau mulai panggilan suara dan video call.</p>
+  </div>
+  <div class="inv-actions">
+   <input id="addFriendIdInput" class="text-input" placeholder="Masukkan Nama / Hunter ID...">
+   <button class="primary" onclick="sendFriendRequestByName()">+ TAMBAH TEMAN</button>
+  </div>
+ </div>
+
+ <div class="card holo">
+  <h2>PERMINTAAN PERTEMANAN MASUK (<span id="reqCount">0</span>)</h2>
+  <div id="friendRequestsList"></div>
+ </div>
+
+ <div class="card holo">
+  <h2>TEMAN SAYA (<span id="friendCount">0</span>)</h2>
+  <div id="friendsList"></div>
+ </div>
+</section>
+
+<!-- COUNTRY RANKING -->
+<section id="ranking" class="page">
+ <div class="inv-header">
+  <div>
+   <h1>🏆 GLOBAL & COUNTRY LEADERBOARD</h1>
+   <p class="muted">Peringkat Hunter terbaik di setiap negara dan seluruh dunia berdasarkan Level & Rank SYSTEM STAR.</p>
+  </div>
+  <div class="inv-actions">
+   <select id="rankingCountryFilter" class="text-input" onchange="renderCountryRanking()"></select>
+  </div>
+ </div>
+
+ <div class="card holo">
+  <div class="inv-header">
+   <h2 id="rankingTitle">PERINGKAT HUNTER</h2>
+   <span class="tag cyan" id="myCountryRankBadge">Peringkatmu: #1</span>
+  </div>
+  <div style="overflow-x:auto">
+   <table class="rank-table">
+    <thead>
+     <tr>
+      <th>PERINGKAT</th>
+      <th>HUNTER</th>
+      <th>NEGARA</th>
+      <th>GUILD</th>
+      <th>LEVEL</th>
+      <th>RANK</th>
+      <th>AKSI SOSIAL</th>
+     </tr>
+    </thead>
+    <tbody id="rankingTableBody"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- NPC -->
+<section id="npc" class="page">
+ <h1>NPC GUILD</h1><div class="grid" id="npcList"></div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="page">
+ <h1>ACHIEVEMENT</h1><div class="grid" id="achievementList"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="calendar" class="page">
+ <h1>MISSION HISTORY</h1><div class="card holo" id="historyList"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+ <h1>SYSTEM STAR SETTINGS</h1>
+
+ <div class="card holo">
+  <div class="inv-header">
+   <h2>PROFIL PENGGUNA & NEGARA</h2>
+   <span class="tag" id="profileIdTag">HUNTER ID: #ST-0001</span>
+  </div>
+  <div class="profile-box">
+   <div class="avatar-wrapper">
+    <img id="profileAvatarPreview" class="profile-avatar" alt="Foto Profil">
+    <button class="primary" style="width:100%;font-size:12px" onclick="document.getElementById('avatarFileInput').click()">📷 GANTI FOTO</button>
+    <button style="width:100%;font-size:11px" onclick="resetAvatar()">FOTO DEFAULT</button>
+    <input id="avatarFileInput" type="file" accept="image/*" hidden onchange="uploadAvatar(event)">
+   </div>
+   <div class="profile-fields">
+    <div class="field-row">
+     <small>Nama Tampilan Hunter</small>
+     <input id="profileNameInput" class="text-input" type="text" maxlength="24" placeholder="Masukkan nama hunter...">
+    </div>
+    <div class="field-row">
+     <small>Negara (Untuk Ranking Nasional & Saluran Negara)</small>
+     <select id="profileCountryInput" class="text-input"></select>
+    </div>
+    <div class="field-row">
+     <small>Bio / Motto Sistem</small>
+     <input id="profileBioInput" class="text-input" type="text" maxlength="80" placeholder="Tulis motto perjalananmu...">
+    </div>
+    <div class="field-row">
+     <small>Status Privasi Profil</small>
+     <select id="profileVisibilityInput" class="text-input">
+      <option value="public">Publik (Terlihat di Global Chat & Ranking)</option>
+      <option value="guild">Terlihat oleh Anggota Guild</option>
+      <option value="private">Privat (Hanya Perangkat Ini)</option>
+     </select>
+    </div>
+    <div>
+     <button class="primary" onclick="saveProfileSettings()">SIMPAN PROFIL</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card holo">
+  <div class="inv-header">
+   <h2>KEAMANAN & PRIVASI PENGGUNA</h2>
+   <span class="tag">LOCAL ENCRYPTED STORAGE</span>
+  </div>
+  <p class="muted" style="margin-top:0">Seluruh data profil, foto, dan progres SYSTEM STAR disimpan secara lokal di browser perangkatmu.</p>
+  <div class="switch-row">
+   <div>
+    <b>Kunci PIN Keamanan Sistem</b>
+    <p class="muted" style="margin:3px 0 0;font-size:12px">Minta kode PIN saat membuka SYSTEM STAR atau mereset data.</p>
+   </div>
+   <div class="inv-actions">
+    <input id="securityPinInput" class="text-input" type="password" maxlength="6" placeholder="PIN (4-6 digit)" style="width:130px">
+    <button onclick="setSecurityPin()">ATUR PIN</button>
+   </div>
+  </div>
+  <div class="switch-row">
+   <div>
+    <b>Mode Privasi (Sembunyikan Gold & Detail Profil di Header)</b>
+    <p class="muted" style="margin:3px 0 0;font-size:12px">Menyamarkan informasi sensitif saat layar dilihat orang lain.</p>
+   </div>
+   <input id="privacyHideToggle" type="checkbox" onchange="togglePrivacyOption('hideSensitive', this.checked)">
+  </div>
+  <div class="switch-row">
+   <div>
+    <b>Perlindungan Reset Data</b>
+    <p class="muted" style="margin:3px 0 0;font-size:12px">Wajibkan konfirmasi ganda sebelum menghapus progres sistem.</p>
+   </div>
+   <input id="privacyGuardToggle" type="checkbox" onchange="togglePrivacyOption('resetGuard', this.checked)">
+  </div>
+  <div class="switch-row">
+   <div>
+    <b>Hapus Riwayat Aktivitas (Mission History)</b>
+    <p class="muted" style="margin:3px 0 0;font-size:12px">Bersihkan log riwayat misi demi privasi tanpa menghapus level & rank.</p>
+   </div>
+   <button class="danger" onclick="clearHistoryOnly()">HAPUS RIWAYAT</button>
+  </div>
+ </div>
+
+ <div class="card holo">
+  <h2>Akses Universal & Backup Data</h2>
+  <p class="muted">Bagikan file HTML SYSTEM STAR ini kepada siapa saja di seluruh dunia agar mereka mendapatkan sistem yang sama persis, atau ekspor/impor progresmu.</p>
+  <button class="primary" onclick="exportData()">EXPORT SAVE</button>
+  <button onclick="document.getElementById('importFile').click()">IMPORT SAVE</button>
+  <button class="success" onclick="openShareSystemModal()">🌐 BAGIKAN AKSES SYSTEM</button>
+  <input id="importFile" type="file" accept=".json" hidden onchange="importData(event)">
+ </div>
+
+ <div class="card holo"><h2>Reset System</h2><p class="muted">Seluruh progres akan dihapus permanen dari browser ini.</p><button class="danger" onclick="resetGame()">RESET ALL DATA</button></div>
+</section>
+</main>
+
+<!-- VOICE & VIDEO CALL MODAL -->
+<div id="callModal" class="call-modal">
+ <div class="call-window holo">
+  <div class="inv-header">
+   <span class="tag online" id="callModeBadge">📹 WORLD VIDEO CALL</span>
+   <span class="timer-badge" id="callTimer">00:00</span>
+  </div>
+  <h2 id="callTargetName" style="margin:8px 0 2px">Hunter</h2>
+  <small class="muted" id="callStatusText">Menghubungkan satelit komunikasi global...</small>
+
+  <div class="video-stage">
+   <div id="remoteStageContent" style="text-align:center">
+    <div class="remote-avatar-pulse" id="callTargetFlag">🌍</div>
+    <p style="margin-top:12px;font-weight:bold" id="callRemoteLabel">Suara & Video Terhubung</p>
+   </div>
+   <video id="localVideoEl" autoplay muted playsinline></video>
+  </div>
+
+  <div class="call-controls">
+   <button id="toggleMicBtn" onclick="toggleCallMic()">🎙️ MIC AKTIF</button>
+   <button id="toggleCamBtn" onclick="toggleCallCam()">📷 KAMERA AKTIF</button>
+   <button class="danger" onclick="endGlobalCall()">📵 AKHIRI PANGGILAN</button>
+  </div>
+ </div>
+</div>
+
+<!-- GIFT ITEM MODAL -->
+<div id="giftModal" class="popup-modal">
+ <div class="popup-box holo">
+  <h2>🎁 KIRIM ITEM KE PEMAIN</h2>
+  <p class="muted" style="font-size:12px">Pilih penerima dan item dari inventory-mu untuk dikirimkan langsung.</p>
+  <div class="field-row" style="margin-bottom:10px">
+   <small>Penerima</small>
+   <select id="giftRecipientSelect" class="text-input"></select>
+  </div>
+  <div class="field-row" style="margin-bottom:10px">
+   <small>Pilih Item dari Inventory</small>
+   <select id="giftItemSelect" class="text-input"></select>
+  </div>
+  <div class="field-row" style="margin-bottom:14px">
+   <small>Pesan Hadiah (Opsional)</small>
+   <input id="giftNoteInput" class="text-input" placeholder="Semoga bermanfaat dalam dungeon!">
+  </div>
+  <div class="inv-actions" style="justify-content:flex-end">
+   <button onclick="closeGiftModal()">BATAL</button>
+   <button class="primary" onclick="confirmSendGift()">KIRIM SEKARANG</button>
+  </div>
+ </div>
+</div>
+
+<!-- SHARE UNIVERSAL SYSTEM MODAL -->
+<div id="shareModal" class="popup-modal">
+ <div class="popup-box holo">
+  <h2>🌐 SYSTEM STAR UNIVERSAL ACCESS</h2>
+  <p class="muted" style="font-size:13px">Semua orang bisa mendapatkan sistem yang sama! Kirimkan file <b>SYSTEM STAR</b> ini kepada teman, keluarga, atau komunitasmu, atau salin kode undangan Hunter-mu di bawah:</p>
+  <div class="card" style="background:rgba(12,5,28,0.85);padding:12px;margin:10px 0">
+   <small>ID UNDANGAN HUNTER KAMU</small>
+   <div style="font-size:18px;font-weight:bold;color:var(--purple-bright);margin-top:4px" id="shareInviteCode">#ST-0001</div>
+  </div>
+  <div class="inv-actions" style="justify-content:flex-end;margin-top:12px">
+   <button onclick="copyInviteText()">📋 SALIN PESAN UNDANGAN</button>
+   <button class="primary" onclick="closeShareModal()">TUTUP</button>
+  </div>
+ </div>
+</div>
+
+
+<div id="installGuideModal" class="popup-modal">
+ <div class="popup-box holo">
+  <h2>📱 PASANG SYSTEM STAR KE BERANDA HP</h2>
+  <p class="muted" style="font-size:13px">Ikuti langkah cepat berikut agar ikon <b>SYSTEM STAR</b> muncul di layar utama HP seperti aplikasi native:</p>
+  <div class="card" style="background:rgba(12,5,28,0.85);padding:12px;margin:10px 0">
+   <b>Android (Chrome / Brave / Edge):</b>
+   <p class="muted" style="margin:4px 0 10px;font-size:12px">1. Buka halaman melalui link/server web.<br>2. Ketuk ikon titik tiga (<b>⋮</b>) di pojok kanan atas.<br>3. Pilih <b>"Tambahkan ke layar utama"</b> atau <b>"Install aplikasi"</b>.</p>
+   <b>iPhone / iPad (Safari):</b>
+   <p class="muted" style="margin:4px 0 0;font-size:12px">1. Buka di browser <b>Safari</b>.<br>2. Ketuk tombol <b>Share</b> (kotak dengan panah ke atas).<br>3. Gulir ke bawah lalu pilih <b>"Add to Home Screen"</b>.</p>
+  </div>
+  <small class="muted">Catatan: Jika membuka langsung file lokal (<code>file://</code>), unggah dulu ke hosting gratis (seperti GitHub Pages, Netlify, atau Vercel) agar tombol Install otomatis browser muncul dan link-nya mudah dibagikan.</small>
+  <div class="inv-actions" style="justify-content:flex-end;margin-top:14px">
+   <button class="primary" onclick="closeInstallGuideModal()">MENGERTI</button>
+  </div>
+ </div>
+</div>
+
+
+<script>
+let deferredPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+ e.preventDefault();
+ deferredPwaPrompt = e;
+ const btn = document.getElementById("directInstallBtn");
+ if(btn) btn.textContent = "⬇️ PASANG APLIKASI SEKARANG";
+});
+
+async function triggerPwaInstall(){
+ if(deferredPwaPrompt){
+  deferredPwaPrompt.prompt();
+  await deferredPwaPrompt.userChoice;
+  deferredPwaPrompt = null;
+ } else {
+  openInstallGuideModal();
+ }
+}
+
+function openInstallGuideModal(){
+ document.getElementById("installGuideModal").classList.add("active");
+}
+function closeInstallGuideModal(){
+ document.getElementById("installGuideModal").classList.remove("active");
+}
+</script>
+
+
+<script>
+(function initPWA(){
+ const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+   <radialGradient id="bgGrad" cx="50%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#a855f7"/>
+    <stop offset="55%" stop-color="#4c1d95"/>
+    <stop offset="100%" stop-color="#090517"/>
+   </radialGradient>
+   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="12" result="blur"/>
+    <feMerge>
+     <feMergeNode in="blur"/>
+     <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+   </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#e9d5ff" stroke-opacity="0.35" stroke-width="4"/>
+  <polygon filter="url(#glow)" points="256,82 308,194 430,208 338,290 364,412 256,350 148,412 174,290 82,208 204,194" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="6"/>
+  <circle cx="256" cy="256" r="34" fill="#7e22ce"/>
+ </svg>`;
+
+ const iconDataUrl = "data:image/svg+xml;utf8," + encodeURIComponent(svgIcon);
+ const appleLink = document.getElementById("appleTouchIconLink");
+ if(appleLink) appleLink.href = iconDataUrl;
+
+ const manifestObj = {
+  name: "SYSTEM STAR — Global Awakening Network",
+  short_name: "SYSTEM STAR",
+  description: "Aplikasi web progresif (PWA) SYSTEM STAR dengan Global Chat, Guild, Teman, Ranking Negara, serta Voice & Video Call.",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#070512",
+  theme_color: "#7c3aed",
+  orientation: "portrait-primary",
+  icons: [
+   {
+    src: iconDataUrl,
+    sizes: "192x192",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+   },
+   {
+    src: iconDataUrl,
+    sizes: "512x512",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+   }
+  ]
+ };
+
+ try{
+  const manifestBlob = new Blob([JSON.stringify(manifestObj)], {type: "application/manifest+json"});
+  const manifestUrl = URL.createObjectURL(manifestBlob);
+  const manifestLink = document.getElementById("pwaManifestLink");
+  if(manifestLink) manifestLink.href = manifestUrl;
+ }catch(e){}
+
+ if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+  const swCode = `
+   const CACHE_NAME = "system-star-pwa-v1";
+   self.addEventListener("install", event => {
+    self.skipWaiting();
+    event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(["./"]).catch(()=>{})));
+   });
+   self.addEventListener("activate", event => {
+    event.waitUntil(self.clients.claim());
+   });
+   self.addEventListener("fetch", event => {
+    if(event.request.method !== "GET") return;
+    event.respondWith(
+     caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
+      const clone = resp.clone();
+      caches.open(CACHE_NAME).then(c => c.put(event.request, clone).catch(()=>{}));
+      return resp;
+     }).catch(() => cached))
+    );
+   });
+  `;
+  const swBlob = new Blob([swCode], {type: "application/javascript"});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(()=>{});
+ }
+})();
+</script>
+
+<footer>SYSTEM STAR © 2026 — GLOBAL AWAKENING NETWORK · ALL HUMANS CONNECTED.</footer>
+
+<script>
+const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="60%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#14072b"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#g)"/>
+  <circle cx="60" cy="44" r="21" fill="#f3e8ff" opacity="0.92"/>
+  <path d="M24 106c4-22 20-32 36-32s32 10 36 32" fill="#e9d5ff" opacity="0.9"/>
+  <polygon points="60,8 63,16 71,16 65,21 67,29 60,24 53,29 55,21 49,16 57,16" fill="#facc15"/>
+</svg>
+`);
+
+const COUNTRIES = [
+ {code:"ID", name:"Indonesia", flag:"🇮🇩"},
+ {code:"JP", name:"Jepang", flag:"🇯🇵"},
+ {code:"KR", name:"Korea Selatan", flag:"🇰🇷"},
+ {code:"US", name:"Amerika Serikat", flag:"🇺🇸"},
+ {code:"MY", name:"Malaysia", flag:"🇲🇾"},
+ {code:"SG", name:"Singapura", flag:"🇸🇬"},
+ {code:"DE", name:"Jerman", flag:"🇩🇪"},
+ {code:"GB", name:"Inggris", flag:"🇬🇧"},
+ {code:"BR", name:"Brasil", flag:"🇧🇷"},
+ {code:"SA", name:"Arab Saudi", flag:"🇸🇦"},
+ {code:"AU", name:"Australia", flag:"🇦🇺"},
+ {code:"CN", name:"Tiongkok", flag:"🇨🇳"}
+];
+
+const INITIAL_WORLD_HUNTERS = [
+ {id:"ST-8821", name:"Jin-Woo", country:"KR", level:145, guild:"Ahjin Guild", online:true},
+ {id:"ST-4410", name:"Ryuji Takahashi", country:"JP", level:112, guild:"Tokyo Vanguard", online:true},
+ {id:"ST-7734", name:"Arjuna Pratama", country:"ID", level:88, guild:"Nusantara Star", online:true},
+ {id:"ST-1920", name:"Elena Vance", country:"US", level:130, guild:"Aegis Global", online:true},
+ {id:"ST-5509", name:"Tariq Al-Mansoor", country:"SA", level:95, guild:"Desert Monarch", online:true},
+ {id:"ST-3318", name:"Lukas Weber", country:"DE", level:76, guild:"Valhalla EU", online:false},
+ {id:"ST-6192", name:"Siti Nurhaliza", country:"MY", level:64, guild:"Nusantara Star", online:true},
+ {id:"ST-9045", name:"Lucas Silva", country:"BR", level:82, guild:"Amazonia", online:true},
+ {id:"ST-2781", name:"Arthur Pendelton", country:"GB", level:105, guild:"Royal Knights", online:false},
+ {id:"ST-6640", name:"Wei Chen", country:"CN", level:124, guild:"Celestial Dragon", online:true},
+ {id:"ST-5102", name:"Liam O'Connor", country:"AU", level:58, guild:"Southern Cross", online:true},
+ {id:"ST-7301", name:"Chloe Tan", country:"SG", level:91, guild:"Merlion Guard", online:true}
+];
+
+const DEFAULT_GUILDS = [
+ {id:"g1", name:"Nusantara Star", tag:"NSTR", motto:"Menyatukan Hunter Asia Tenggara menuju puncak.", leader:"Arjuna Pratama", members:48, minLv:1},
+ {id:"g2", name:"Ahjin Guild", tag:"AHJN", motto:"Berdiri sendiri maupun bersama, tak terkalahkan.", leader:"Jin-Woo", members:35, minLv:20},
+ {id:"g3", name:"Aegis Global", tag:"AEGS", motto:"Melindungi seluruh umat manusia di dunia.", leader:"Elena Vance", members:62, minLv:10},
+ {id:"g4", name:"Tokyo Vanguard", tag:"TYO", motto:"Disiplin tanpa batas setiap hari.", leader:"Ryuji Takahashi", members:41, minLv:15}
+];
+
+const fresh={
+ level:1,exp:0,gold:10000,sp:0,points:0,rank:"E",
+ hp:Infinity,stamina:100,mana:50,maxMana:50,completed:0,streak:0,lastDay:"",
+ missionHourKey:"",missionSeed:0,
+ stats:{STR:5,AGI:5,INT:5,VIT:5,LUK:5,WIS:5},
+ skills:[],inventory:[],done:[],history:[],unlocked:[],
+ profile:{
+  name:"PLAYER",
+  country:"ID",
+  bio:"Menembus batas dari Rank E menuju Star Monarch.",
+  avatar:DEFAULT_AVATAR,
+  visibility:"public",
+  hunterId:"ST-" + Math.floor(1000 + Math.random()*9000)
+ },
+ social:{
+  guildId:"",
+  customGuilds:[],
+  friends:["ST-7734"],
+  friendRequests:[
+   {id:"ST-8821", name:"Jin-Woo", country:"KR", level:145},
+   {id:"ST-4410", name:"Ryuji Takahashi", country:"JP", level:112}
+  ],
+  chatMessages:[
+   {id:"m1", senderId:"ST-7734", senderName:"Arjuna Pratama", country:"ID", guild:"Nusantara Star", channel:"ALL", text:"Halo semua! Siap push level hari ini?", time:"12:05", isGift:false},
+   {id:"m2", senderId:"ST-8821", senderName:"Jin-Woo", country:"KR", guild:"Ahjin Guild", channel:"ALL", text:"Salam dari Seoul! Jangan lupa cek Marketplace, ada ramuan baru.", time:"12:12", isGift:false},
+   {id:"m3", senderId:"ST-1920", senderName:"Elena Vance", country:"US", guild:"Aegis Global", channel:"ALL", text:"Siapa yang mau raid Boss Battle bareng via Voice/Video Call?", time:"12:20", isGift:false}
+  ]
+ },
+ security:{
+  pin:"",
+  hideSensitive:false,
+  resetGuard:true
+ }
+};
+
+let data;
+try{data=JSON.parse(localStorage.getItem("systemStarSaveV4"))||structuredClone(fresh)}catch(e){data=structuredClone(fresh)}
+data={
+ ...structuredClone(fresh),
+ ...data,
+ stats:{...fresh.stats,...(data.stats||{})},
+ profile:{...fresh.profile,...(data.profile||{})},
+ social:{...fresh.social,...(data.social||{})},
+ security:{...fresh.security,...(data.security||{})}
+};
+data.hp = Infinity;
+if(typeof data.maxMana !== "number" || data.maxMana < 50) data.maxMana = Math.max(50, data.mana || 50);
+if(typeof data.mana !== "number") data.mana = data.maxMana;
+if(!data.profile.avatar) data.profile.avatar = DEFAULT_AVATAR;
+if(!data.profile.country) data.profile.country = "ID";
+
+if(data.security && data.security.pin){
+ const entered = prompt("SYSTEM STAR TERKUNCI — Masukkan PIN Keamanan:");
+ if(entered !== data.security.pin){
+  alert("PIN salah! Muat ulang halaman untuk mencoba lagi.");
+ }
+}
+
+function getCountryObj(code){
+ return COUNTRIES.find(c=>c.code===code) || COUNTRIES[0];
+}
+
+function getAllGuilds(){
+ return [...DEFAULT_GUILDS, ...(data.social.customGuilds || [])];
+}
+
+function getMyGuild(){
+ return getAllGuilds().find(g=>g.id === data.social.guildId) || null;
+}
+
+function getAllWorldHunters(){
+ return INITIAL_WORLD_HUNTERS;
+}
+
+function save(){
+ const toStore = {...data, hp:"INFINITY"};
+ try{
+  localStorage.setItem("systemStarSaveV4",JSON.stringify(toStore));
+ }catch(e){
+  alert("Ukuran penyimpanan penuh. Gunakan gambar profil yang lebih kecil.");
+ }
+ render();
+}
+
+function openTab(pageId){
+ document.querySelectorAll("nav button").forEach(x=>{
+  x.classList.toggle("active", x.dataset.page === pageId);
+ });
+ document.querySelectorAll(".page").forEach(x=>{
+  x.classList.toggle("active", x.id === pageId);
+ });
+}
+
+const missionPools = {
+ daily: [
+  {id:"d_p1",name:"Awal Perjalanan",desc:"Rapikan tempat tidur dan area sekitarmu.",exp:1000,gold:10000},
+  {id:"d_p2",name:"Tubuh yang Terlatih",desc:"Lakukan aktivitas fisik ringan selama 15 menit.",exp:1200,gold:11000},
+  {id:"d_p3",name:"Fokus Tanpa Gangguan",desc:"Belajar atau bekerja fokus selama 25 menit.",exp:1350,gold:12500},
+  {id:"d_p4",name:"Pengetahuan Baru",desc:"Pelajari satu hal baru dan catat hasilnya.",exp:1250,gold:11500},
+  {id:"d_p5",name:"Kebaikan Kecil",desc:"Lakukan satu tindakan baik untuk orang lain.",exp:1100,gold:10500},
+  {id:"d_p6",name:"Hidrasi & Energi",desc:"Minum air putih yang cukup dan peregangan 10 menit.",exp:1050,gold:10200},
+  {id:"d_p7",name:"Evaluasi Target",desc:"Tulis 3 prioritas utama yang harus selesai hari ini.",exp:1300,gold:12000},
+  {id:"d_p8",name:"Detoks Digital",desc:"Jauhkan ponsel selama 30 menit untuk fokus penuh.",exp:1400,gold:13000},
+  {id:"d_p9",name:"Latihan Pernapasan",desc:"Lakukan meditasi atau pernapasan tenang 10 menit.",exp:1150,gold:10800},
+  {id:"d_p10",name:"Rapikan Ruang Kerja",desc:"Bersihkan meja dan atur dokumen atau file penting.",exp:1200,gold:11200}
+ ],
+ weekly: [
+  {id:"w_p1",name:"Konsistensi Mingguan",desc:"Selesaikan minimal 5 misi rutin.",exp:2500,gold:20000},
+  {id:"w_p2",name:"Pengembangan Diri",desc:"Belajar skill baru selama total 3 jam.",exp:3000,gold:25000},
+  {id:"w_p3",name:"Ketahanan Fisik",desc:"Berolahraga minimal 3 kali dalam minggu ini.",exp:2800,gold:22000},
+  {id:"w_p4",name:"Arsitek Waktu",desc:"Selesaikan semua target mingguan tanpa menunda.",exp:3200,gold:27000}
+ ],
+ side: [
+  {id:"s_p1",name:"Penjelajah Dunia",desc:"Jelajahi tempat baru yang aman.",exp:1600,gold:14000},
+  {id:"s_p2",name:"Pembaca Pengetahuan",desc:"Baca buku atau artikel edukasi selama 30 menit.",exp:1500,gold:13000},
+  {id:"s_p3",name:"Eksperimen Kreatif",desc:"Buat catatan ide atau karya kecil baru.",exp:1700,gold:15000},
+  {id:"s_p4",name:"Koneksi Positif",desc:"Hubungi teman atau keluarga untuk menyapa.",exp:1550,gold:13500}
+ ],
+ legendary: [
+  {id:"l_p1",name:"Ujian Legenda",desc:"Selesaikan 3 target pribadi yang sebelumnya kamu hindari.",exp:5000,gold:40000},
+  {id:"l_p2",name:"Master Disiplin",desc:"Bangun rutinitas positif dan jalankan dengan konsisten.",exp:7500,gold:60000},
+  {id:"l_p3",name:"Penakluk Batas",desc:"Selesaikan proyek besar yang membutuhkan fokus tinggi.",exp:9000,gold:75000},
+  {id:"l_p4",name:"Kebangkitan Star Monarch",desc:"Capai target luar biasa yang mengubah kebiasaanmu.",exp:12000,gold:100000}
+ ]
+};
+
+const dungeons=[
+ ["Forest of Discipline","Selesaikan 3 sesi fokus selama 15 menit.",1800,15000],
+ ["Cave of Knowledge","Pelajari satu topik baru selama 45 menit.",2200,18000],
+ ["Tower of Endurance","Lakukan aktivitas fisik ringan sesuai kemampuan selama 30 menit.",2600,22000],
+ ["Temple of Courage","Selesaikan satu tugas penting yang tertunda.",3200,28000]
+];
+const bosses=[
+ ["THE PROCRASTINATION KING","Selesaikan satu pekerjaan penting yang terus ditunda.",4500,35000],
+ ["THE DISTRACTION DRAGON","Jalani 60 menit fokus tanpa media sosial.",6000,50000],
+ ["THE SHADOW OF DOUBT","Lakukan satu hal positif yang selama ini kamu takut coba.",8500,75000]
+];
+const skills=[
+ ["Focus Master","Meningkatkan kemampuan fokus.",2],
+ ["Iron Discipline","Membangun konsistensi.",3],
+ ["Knowledge Seeker","Memperkuat kebiasaan belajar.",2],
+ ["Time Controller","Mengelola waktu lebih baik.",3],
+ ["Lucky Explorer","Membuka peluang tantangan bonus.",4],
+ ["Mental Fortress","Melatih ketenangan dan kesabaran.",4]
+];
+const items=[
+ ["Mana Potion","Menambah +50 Mana & +50 Max Mana.",200,"mana"],
+ ["Greater Mana Elixir","Menambah +150 Mana & +150 Max Mana.",550,"mana"],
+ ["Starlight Mana Core","Menambah +500 Mana & +500 Max Mana.",1500,"mana"],
+ ["Energy Potion","Memulihkan 25 stamina.",200,"potion"],
+ ["Training Manual","Mendapatkan 1 attribute point.",800,"manual"],
+ ["EXP Crystal","Mendapatkan 1.000 EXP.",600,"crystal"],
+ ["Gold Chest","Mendapatkan 10.000 Gold.",1000,"chest"],
+ ["De-Level Elixir (-1 Lv)","Mengurangi 1 Level pemain (minimal Level 1).",500,"delevel"],
+ ["Regression Potion (-5 Lv)","Mengurangi 5 Level pemain sekaligus (minimal Level 1).",2000,"delevel"],
+ ["Abyssal Rebirth Vial (-10 Lv)","Mengurangi 10 Level pemain sekaligus (minimal Level 1).",3500,"delevel"]
+];
+
+const buyQty = items.map(()=>1);
+
+function day(){return new Date().toLocaleDateString("en-CA")}
+function currentHourKey(){
+ const d = new Date();
+ return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}-${d.getHours()}`;
+}
+
+function getActiveMissions(){
+ const seed = data.missionSeed || 0;
+ const pick = (arr, count) => {
+  const res = [];
+  for(let i=0; i<count; i++){
+   const idx = (seed + i * 3) % arr.length;
+   res.push({...arr[idx], uid: `${arr[idx].id}_h${seed}_${i}`});
+  }
+  return res;
+ };
+ return {
+  daily: pick(missionPools.daily, 5),
+  weekly: pick(missionPools.weekly, 2),
+  side: pick(missionPools.side, 2),
+  legendary: pick(missionPools.legendary, 2)
+ };
+}
+
+function checkHourlyReset(force=false){
+ const hk = currentHourKey();
+ if(force || data.missionHourKey !== hk){
+  data.missionHourKey = hk;
+  data.missionSeed = force ? (data.missionSeed + 1) : (Math.floor(Date.now() / 3600000));
+  data.done = data.done.filter(id => id.startsWith("dungeon") || id.startsWith("boss"));
+  if(force){
+   announce("Misi telah diperbarui dengan daftar tantangan baru!");
+  }
+ }
+}
+
+function forceRotateMissions(){
+ checkHourlyReset(true);
+ save();
+}
+
+function computeRank(lvl){
+ if(lvl >= 500) return "STAR MONARCH";
+ if(lvl >= 400) return "CELESTIAL";
+ if(lvl >= 300) return "TRANSCENDENT";
+ if(lvl >= 250) return "MYTHIC";
+ if(lvl >= 200) return "EX";
+ if(lvl >= 150) return "SSS";
+ if(lvl >= 110) return "SS";
+ if(lvl >= 100) return "S";
+ if(lvl >= 70) return "A";
+ if(lvl >= 50) return "B";
+ if(lvl >= 40) return "C";
+ if(lvl >= 30) return "D";
+ if(lvl >= 20) return "F";
+ return "E";
+}
+
+function nextRankHint(lvl){
+ if(lvl < 20) return "Lv 20 → Rank F";
+ if(lvl < 30) return "Lv 30 → Rank D";
+ if(lvl < 40) return "Lv 40 → Rank C";
+ if(lvl < 50) return "Lv 50 → Rank B";
+ if(lvl < 70) return "Lv 70 → Rank A";
+ if(lvl < 100) return "Lv 100 → Rank S";
+ if(lvl < 110) return "Lv 110 → Rank SS";
+ if(lvl < 150) return "Lv 150 → Rank SSS";
+ if(lvl < 200) return "Lv 200 → Rank EX";
+ if(lvl < 250) return "Lv 250 → Rank MYTHIC";
+ if(lvl < 300) return "Lv 300 → Rank TRANSCENDENT";
+ if(lvl < 400) return "Lv 400 → Rank CELESTIAL";
+ if(lvl < 500) return "Lv 500 → Rank STAR MONARCH";
+ return "Rank Puncak Tercapai (STAR MONARCH)";
+}
+
+function reward(exp,gold){
+ const finalExp = Math.max(exp, exp > 0 ? 1000 : 0);
+ const finalGold = Math.max(gold, gold > 0 ? 10000 : 0);
+ data.exp += finalExp;
+ data.gold += finalGold;
+ while(data.exp >= data.level*100){
+  data.exp -= data.level*100;
+  data.level++;
+  data.sp += 2;
+  data.points += 2;
+  data.hp = Infinity;
+  data.stamina = 100;
+  data.mana = data.maxMana;
+  announce("LEVEL UP! Kamu mencapai Level "+data.level+" (Rank "+computeRank(data.level)+").");
+ }
+ data.rank = computeRank(data.level);
+}
+
+let announcement="Selamat datang di SYSTEM STAR Global Network. Semua orang memiliki akses ke sistem yang sama!";
+function announce(t){announcement=t}
+
+function complete(id,name,exp,gold){
+ if(data.done.includes(id)){return}
+ const gExp = Math.max(exp, 1000);
+ const gGold = Math.max(gold, 10000);
+ data.done.push(id);
+ data.completed++;
+ data.history.unshift({name,date:new Date().toLocaleString("id-ID"),exp:gExp,gold:gGold});
+ reward(gExp,gGold);
+ save();
+}
+
+function questHTML(m){
+ const done=data.done.includes(m.uid);
+ const rExp=Math.max(m.exp,1000);
+ const rGold=Math.max(m.gold,10000);
+ return `<div class="item"><div><b>${m.name}</b><p>${m.desc}</p><small class="reward">+${rExp.toLocaleString("id-ID")} EXP · +${rGold.toLocaleString("id-ID")} GOLD</small></div><button ${done?"disabled":""} onclick="complete('${m.uid}','${m.name}',${rExp},${rGold})">${done?"SELESAI":"CLAIM"}</button></div>`;
+}
+
+function autoDistribute(mode){
+ if(data.points < 1) return;
+ const total = data.points;
+ const allKeys = Object.keys(data.stats);
+ let targetKeys = allKeys;
+
+ if(mode === "warrior") targetKeys = ["STR","VIT","AGI"];
+ else if(mode === "mage") targetKeys = ["INT","WIS","LUK"];
+
+ if(mode === "random"){
+  for(let i=0; i<total; i++){
+   const pick = allKeys[Math.floor(Math.random() * allKeys.length)];
+   data.stats[pick]++;
+  }
+ } else {
+  for(let i=0; i<total; i++){
+   const pick = targetKeys[i % targetKeys.length];
+   data.stats[pick]++;
+  }
+ }
+ data.points = 0;
+ const modeLabel = mode==="balanced" ? "Bagi Rata" : mode==="warrior" ? "Fokus Fisik" : mode==="mage" ? "Fokus Sihir" : "Acak";
+ announce(`${total} Attribute Point berhasil dibagikan otomatis (${modeLabel})!`);
+ save();
+}
+
+function setQty(i, val){
+ const n = Math.max(1, Math.floor(Number(val) || 1));
+ buyQty[i] = n;
+ const totalCost = items[i][2] * n;
+ const remGold = data.gold - totalCost;
+ const input = document.getElementById("qtyInput-"+i);
+ const totalEl = document.getElementById("totalPrice-"+i);
+ const remEl = document.getElementById("remGold-"+i);
+ const btnEl = document.getElementById("buyBtn-"+i);
+ if(input) input.value = n;
+ if(totalEl) totalEl.textContent = "Total Harga: "+totalCost.toLocaleString("id-ID")+" GOLD";
+ if(remEl){
+  remEl.innerHTML = remGold >= 0
+   ? `Sisa Gold Nanti: <b class="gold-text">${remGold.toLocaleString("id-ID")} GOLD</b>`
+   : `<span style="color:var(--red)">Gold kurang ${Math.abs(remGold).toLocaleString("id-ID")} GOLD</span>`;
+ }
+ if(btnEl){
+  btnEl.disabled = data.gold < totalCost;
+  btnEl.textContent = `BUY (${n}x)`;
+ }
+}
+
+function adjustQty(i, delta){
+ setQty(i, (buyQty[i] || 1) + delta);
+}
+
+function buyItem(i){
+ const qty = Math.max(1, Math.floor(Number(buyQty[i]) || 1));
+ const x = items[i];
+ const totalCost = x[2] * qty;
+ if(data.gold < totalCost) return;
+ data.gold -= totalCost;
+ for(let k=0;k<qty;k++) data.inventory.push(x[0]);
+ announce(`Membeli ${qty}x ${x[0]} (-${totalCost.toLocaleString("id-ID")} Gold). Sisa Gold: ${data.gold.toLocaleString("id-ID")}.`);
+ buyQty[i] = 1;
+ save();
+}
+
+function reducePlayerLevel(amount){
+ const before = data.level;
+ data.level = Math.max(1, data.level - amount);
+ data.exp = Math.min(data.exp, data.level * 100 - 1);
+ if(data.exp < 0) data.exp = 0;
+ data.rank = computeRank(data.level);
+ return before - data.level;
+}
+
+function applySingleEffect(name){
+ if(name==="Mana Potion"){ data.maxMana += 50; data.mana += 50; }
+ else if(name==="Greater Mana Elixir"){ data.maxMana += 150; data.mana += 150; }
+ else if(name==="Starlight Mana Core"){ data.maxMana += 500; data.mana += 500; }
+ else if(name==="Energy Potion") data.stamina = Math.min(100, data.stamina+25);
+ else if(name==="Training Manual") data.points++;
+ else if(name==="EXP Crystal"){
+  data.exp += 1000;
+  while(data.exp >= data.level*100){
+   data.exp -= data.level*100;
+   data.level++;
+   data.sp += 2;
+   data.points += 2;
+  }
+ }
+ else if(name==="Gold Chest") data.gold += 10000;
+ else if(name==="De-Level Elixir (-1 Lv)") reducePlayerLevel(1);
+ else if(name==="Regression Potion (-5 Lv)") reducePlayerLevel(5);
+ else if(name==="Abyssal Rebirth Vial (-10 Lv)") reducePlayerLevel(10);
+ data.rank = computeRank(data.level);
+}
+
+function useItem(i){
+ const name = data.inventory[i];
+ if(!name) return;
+ const prevLvl = data.level;
+ applySingleEffect(name);
+ data.inventory.splice(i,1);
+ if(data.level < prevLvl){
+  announce(`${name} digunakan! Level turun dari Lv ${prevLvl} menjadi Lv ${data.level} (Rank ${data.rank}).`);
+ } else {
+  announce(name+" berhasil digunakan.");
+ }
+ save();
+}
+
+function useAllItems(){
+ if(!data.inventory.length) return;
+ const count = data.inventory.length;
+ const summary = {};
+ for(const name of data.inventory){
+  summary[name] = (summary[name] || 0) + 1;
+  applySingleEffect(name);
+ }
+ data.inventory = [];
+ const detail = Object.entries(summary).map(([k,v])=>`${v}x ${k}`).join(", ");
+ announce(`Pakai semua (${count} item): ${detail}.`);
+ save();
+}
+
+/* ================= GLOBAL CHAT, FRIENDS, GUILD, RANKING & CALL ================= */
+
+function sendGlobalMessage(){
+ const inp = document.getElementById("chatInput");
+ const txt = inp.value.trim();
+ if(!txt) return;
+ const ch = document.getElementById("chatChannelSelect").value;
+ const myG = getMyGuild();
+ const nowStr = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+ data.social.chatMessages.push({
+  id:"msg_"+Date.now(),
+  senderId:data.profile.hunterId,
+  senderName:data.profile.name,
+  country:data.profile.country,
+  guild:myG ? myG.name : "Tanpa Guild",
+  channel:ch,
+  text:txt,
+  time:nowStr,
+  isGift:false
+ });
+ inp.value = "";
+ save();
+ const box = document.getElementById("chatMessages");
+ if(box) box.scrollTop = box.scrollHeight;
+}
+
+function sendFriendRequest(hunterId, hunterName){
+ if(hunterId === data.profile.hunterId) return;
+ if(data.social.friends.includes(hunterId)){
+  alert(`${hunterName} sudah ada di daftar temanmu!`);
+  return;
+ }
+ data.social.friends.push(hunterId);
+ announce(`Permintaan pertemanan diterima! ${hunterName} sekarang menjadi temanmu.`);
+ save();
+}
+
+function sendFriendRequestByName(){
+ const inp = document.getElementById("addFriendIdInput");
+ const q = inp.value.trim().toLowerCase();
+ if(!q) return;
+ const found = getAllWorldHunters().find(h => h.name.toLowerCase().includes(q) || h.id.toLowerCase().includes(q));
+ if(!found){
+  alert("Hunter tidak ditemukan di jaringan global. Coba ketik nama seperti 'Jin-Woo', 'Ryuji', atau 'Elena'.");
+  return;
+ }
+ inp.value = "";
+ sendFriendRequest(found.id, found.name);
+}
+
+function acceptFriendRequest(reqId){
+ const req = data.social.friendRequests.find(r=>r.id===reqId);
+ if(!req) return;
+ data.social.friendRequests = data.social.friendRequests.filter(r=>r.id!==reqId);
+ if(!data.social.friends.includes(reqId)) data.social.friends.push(reqId);
+ announce(`Kamu sekarang berteman dengan ${req.name}!`);
+ save();
+}
+
+function declineFriendRequest(reqId){
+ data.social.friendRequests = data.social.friendRequests.filter(r=>r.id!==reqId);
+ save();
+}
+
+function removeFriend(fId){
+ data.social.friends = data.social.friends.filter(id=>id!==fId);
+ save();
+}
+
+/* Gift Item Modal */
+function openGiftModal(preselectedId){
+ if(!data.inventory.length){
+  alert("Inventory kamu kosong! Beli item terlebih dahulu di Marketplace sebelum mengirim hadiah.");
+  return;
+ }
+ const recSel = document.getElementById("giftRecipientSelect");
+ recSel.innerHTML = getAllWorldHunters().map(h=>{
+  const c = getCountryObj(h.country);
+  return `<option value="${h.id}" ${h.id===preselectedId?"selected":""}>${c.flag} ${h.name} (${h.id})</option>`;
+ }).join("");
+
+ const itemSel = document.getElementById("giftItemSelect");
+ const uniqueItems = [...new Set(data.inventory)];
+ itemSel.innerHTML = uniqueItems.map(it=>`<option value="${it}">${it}</option>`).join("");
+
+ document.getElementById("giftNoteInput").value = "";
+ document.getElementById("giftModal").classList.add("active");
+}
+
+function closeGiftModal(){
+ document.getElementById("giftModal").classList.remove("active");
+}
+
+function confirmSendGift(){
+ const recId = document.getElementById("giftRecipientSelect").value;
+ const itemName = document.getElementById("giftItemSelect").value;
+ const note = document.getElementById("giftNoteInput").value.trim();
+ const idx = data.inventory.indexOf(itemName);
+ if(idx === -1) return;
+
+ const rec = getAllWorldHunters().find(h=>h.id===recId);
+ data.inventory.splice(idx, 1);
+
+ const nowStr = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+ data.social.chatMessages.push({
+  id:"gift_"+Date.now(),
+  senderId:data.profile.hunterId,
+  senderName:data.profile.name,
+  country:data.profile.country,
+  guild:getMyGuild() ? getMyGuild().name : "Tanpa Guild",
+  channel:"ALL",
+  text:`🎁 Mengirimkan [1x ${itemName}] kepada ${rec ? rec.name : recId}${note ? ` — "${note}"` : ""}`,
+  time:nowStr,
+  isGift:true
+ });
+
+ closeGiftModal();
+ announce(`Berhasil mengirimkan 1x ${itemName} kepada ${rec ? rec.name : recId}!`);
+ save();
+}
+
+/* Guild System */
+function joinGuild(gId){
+ const g = getAllGuilds().find(x=>x.id===gId);
+ if(!g) return;
+ if(data.level < g.minLv){
+  alert(`Level minimal untuk bergabung ke ${g.name} adalah Lv ${g.minLv}.`);
+  return;
+ }
+ data.social.guildId = gId;
+ announce(`Kamu resmi bergabung dengan Guild [${g.tag}] ${g.name}!`);
+ save();
+}
+
+function leaveGuild(){
+ if(!confirm("Keluar dari Guild saat ini?")) return;
+ data.social.guildId = "";
+ announce("Kamu telah keluar dari Guild.");
+ save();
+}
+
+function createGuild(){
+ const name = document.getElementById("newGuildName").value.trim();
+ const tag = (document.getElementById("newGuildTag").value.trim() || "STAR").toUpperCase();
+ const motto = document.getElementById("newGuildMotto").value.trim() || "Menaklukkan batas bersama.";
+ if(!name){
+  alert("Masukkan nama Guild terlebih dahulu.");
+  return;
+ }
+ if(data.gold < 5000){
+  alert("Gold tidak cukup! Butuh 5.000 Gold untuk mendirikan Guild baru.");
+  return;
+ }
+ data.gold -= 5000;
+ const newG = {
+  id:"cg_"+Date.now(),
+  name,
+  tag,
+  motto,
+  leader:data.profile.name,
+  members:1,
+  minLv:1
+ };
+ data.social.customGuilds.push(newG);
+ data.social.guildId = newG.id;
+ document.getElementById("newGuildName").value = "";
+ document.getElementById("newGuildTag").value = "";
+ document.getElementById("newGuildMotto").value = "";
+ announce(`Guild baru [${tag}] ${name} berhasil didirikan!`);
+ save();
+}
+
+/* Voice & Video Call (WebRTC Local Camera + Simulated Satellite Link) */
+let activeCallStream = null;
+let callSeconds = 0;
+let callInterval = null;
+let micEnabled = true;
+let camEnabled = true;
+
+async function startGlobalCall(mode, targetName, flagEmoji){
+ const modal = document.getElementById("callModal");
+ modal.classList.add("active");
+ document.getElementById("callTargetName").textContent = `${flagEmoji || "🌍"} ${targetName}`;
+ document.getElementById("callTargetFlag").textContent = flagEmoji || "🌍";
+ document.getElementById("callModeBadge").textContent = mode === "video" ? "📹 WORLD VIDEO CALL" : "📞 WORLD VOICE CALL";
+ document.getElementById("callStatusText").textContent = "Terhubung ke Jaringan Global SYSTEM STAR (Enkripsi End-to-End)";
+ document.getElementById("callRemoteLabel").textContent = mode === "video" ? "Video Call Aktif" : "Panggilan Suara Aktif";
+
+ callSeconds = 0;
+ micEnabled = true;
+ camEnabled = (mode === "video");
+ document.getElementById("toggleMicBtn").textContent = "🎙️ MIC AKTIF";
+ document.getElementById("toggleCamBtn").textContent = camEnabled ? "📷 KAMERA AKTIF" : "📷 KAMERA MATI";
+
+ const videoEl = document.getElementById("localVideoEl");
+ videoEl.style.display = mode === "video" ? "block" : "none";
+
+ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+  try{
+   activeCallStream = await navigator.mediaDevices.getUserMedia({
+    audio: true,
+    video: mode === "video"
+   });
+   videoEl.srcObject = activeCallStream;
+  }catch(err){
+   document.getElementById("callStatusText").textContent = "Mode Simulasi Panggilan Aktif (Izin kamera/mikrofon browser tidak diaktifkan)";
+   videoEl.style.display = "none";
+  }
+ }
+
+ clearInterval(callInterval);
+ callInterval = setInterval(()=>{
+  callSeconds++;
+  const m = String(Math.floor(callSeconds/60)).padStart(2,"0");
+  const s = String(callSeconds%60).padStart(2,"0");
+  document.getElementById("callTimer").textContent = `${m}:${s}`;
+ }, 1000);
+}
+
+function toggleCallMic(){
+ micEnabled = !micEnabled;
+ document.getElementById("toggleMicBtn").textContent = micEnabled ? "🎙️ MIC AKTIF" : "🔇 MIC BISU";
+ if(activeCallStream){
+  activeCallStream.getAudioTracks().forEach(t=>t.enabled = micEnabled);
+ }
+}
+
+function toggleCallCam(){
+ camEnabled = !camEnabled;
+ document.getElementById("toggleCamBtn").textContent = camEnabled ? "📷 KAMERA AKTIF" : "🚫 KAMERA MATI";
+ const videoEl = document.getElementById("localVideoEl");
+ videoEl.style.display = camEnabled ? "block" : "none";
+ if(activeCallStream){
+  activeCallStream.getVideoTracks().forEach(t=>t.enabled = camEnabled);
+ }
+}
+
+function endGlobalCall(){
+ clearInterval(callInterval);
+ if(activeCallStream){
+  activeCallStream.getTracks().forEach(t=>t.stop());
+  activeCallStream = null;
+ }
+ document.getElementById("localVideoEl").srcObject = null;
+ document.getElementById("callModal").classList.remove("active");
+}
+
+/* Share Modal */
+function openShareSystemModal(){
+ document.getElementById("shareInviteCode").textContent = `#${data.profile.hunterId} (${data.profile.name})`;
+ document.getElementById("shareModal").classList.add("active");
+}
+function closeShareModal(){
+ document.getElementById("shareModal").classList.remove("active");
+}
+function copyInviteText(){
+ const msg = `Bergabunglah denganku di SYSTEM STAR! Gunakan file SYSTEM STAR dan tambahkan ID Hunter-ku: #${data.profile.hunterId} (${data.profile.name}).`;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(msg);
+  alert("Pesan undangan berhasil disalin!");
+ } else {
+  alert(msg);
+ }
+}
+
+/* ================= PROFILE & SECURITY ================= */
+function uploadAvatar(e){
+ const file = e.target.files[0];
+ if(!file) return;
+ const reader = new FileReader();
+ reader.onload = (ev) => {
+  const img = new Image();
+  img.onload = () => {
+   const canvas = document.createElement("canvas");
+   const size = 200;
+   canvas.width = size;
+   canvas.height = size;
+   const ctx = canvas.getContext("2d");
+   const minSide = Math.min(img.width, img.height);
+   const sx = (img.width - minSide) / 2;
+   const sy = (img.height - minSide) / 2;
+   ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+   data.profile.avatar = canvas.toDataURL("image/jpeg", 0.85);
+   announce("Foto profil berhasil diperbarui!");
+   save();
+  };
+  img.src = ev.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function resetAvatar(){
+ data.profile.avatar = DEFAULT_AVATAR;
+ announce("Foto profil dikembalikan ke avatar default SYSTEM STAR.");
+ save();
+}
+
+function saveProfileSettings(){
+ const nameVal = document.getElementById("profileNameInput").value.trim() || "PLAYER";
+ const countryVal = document.getElementById("profileCountryInput").value || "ID";
+ const bioVal = document.getElementById("profileBioInput").value.trim();
+ const visVal = document.getElementById("profileVisibilityInput").value;
+ data.profile.name = nameVal;
+ data.profile.country = countryVal;
+ data.profile.bio = bioVal;
+ data.profile.visibility = visVal;
+ announce("Profil pengguna & negara berhasil disimpan!");
+ save();
+}
+
+function setSecurityPin(){
+ const pinVal = document.getElementById("securityPinInput").value.trim();
+ if(pinVal === ""){
+  data.security.pin = "";
+  announce("PIN keamanan dinonaktifkan.");
+  save();
+  alert("PIN keamanan telah dihapus.");
+  return;
+ }
+ if(!/^\d{4,6}$/.test(pinVal)){
+  alert("PIN harus berupa 4 sampai 6 digit angka.");
+  return;
+ }
+ data.security.pin = pinVal;
+ document.getElementById("securityPinInput").value = "";
+ announce("PIN keamanan sistem berhasil diaktifkan.");
+ save();
+ alert("PIN keamanan berhasil disimpan!");
+}
+
+function togglePrivacyOption(key, checked){
+ data.security[key] = checked;
+ save();
+}
+
+function clearHistoryOnly(){
+ if(confirm("Hapus seluruh riwayat misi? Level, Gold, dan Rank tetap aman.")){
+  data.history = [];
+  announce("Riwayat misi telah dibersihkan demi privasi.");
+  save();
+ }
+}
+
+/* ================= RENDERERS ================= */
+function renderGlobalChat(){
+ const ch = document.getElementById("chatChannelSelect").value;
+ const myG = getMyGuild();
+ const msgs = data.social.chatMessages.filter(m=>{
+  if(ch === "COUNTRY") return m.country === data.profile.country;
+  if(ch === "GUILD") return myG && m.guild === myG.name;
+  return true;
+ });
+
+ document.getElementById("chatMessages").innerHTML = msgs.length ? msgs.map(m=>{
+  const isMe = m.senderId === data.profile.hunterId;
+  const cObj = getCountryObj(m.country);
+  const isFriend = data.social.friends.includes(m.senderId);
+  return `<div class="chat-msg ${isMe?"me":""} ${m.isGift?"gift":""}">
+   <div class="chat-msg-head">
+    <span>${cObj.flag} <b>${m.senderName}</b> <small class="muted">[${m.guild}]</small></span>
+    <small class="muted">${m.time}</small>
+   </div>
+   <div>${m.text}</div>
+   ${!isMe ? `<div class="chat-actions">
+    <button onclick="sendFriendRequest('${m.senderId}','${m.senderName}')" ${isFriend?"disabled":""}>${isFriend?"✓ Teman":"+ Teman"}</button>
+    <button onclick="openGiftModal('${m.senderId}')">🎁 Kirim Item</button>
+    <button onclick="startGlobalCall('voice','${m.senderName}','${cObj.flag}')">📞 Telpon</button>
+    <button onclick="startGlobalCall('video','${m.senderName}','${cObj.flag}')">📹 Video Call</button>
+   </div>` : ""}
+  </div>`;
+ }).join("") : `<p class="muted">Belum ada pesan di saluran ini. Jadilah yang pertama menyapa!</p>`;
+
+ document.getElementById("worldHuntersList").innerHTML = getAllWorldHunters().slice(0,6).map(h=>{
+  const cObj = getCountryObj(h.country);
+  const isFriend = data.social.friends.includes(h.id);
+  return `<div class="item">
+   <div>
+    <b>${cObj.flag} ${h.name}</b> <span class="tag">Lv ${h.level}</span>
+    <p>${h.guild} · ${h.online?"🟢 Online":"⚪ Offline"}</p>
+   </div>
+   <div class="inv-actions">
+    <button onclick="sendFriendRequest('${h.id}','${h.name}')" ${isFriend?"disabled":""}>${isFriend?"✓":"+Teman"}</button>
+    <button onclick="openGiftModal('${h.id}')" title="Kirim Item">🎁</button>
+    <button onclick="startGlobalCall('voice','${h.name}','${cObj.flag}')" title="Telepon">📞</button>
+    <button onclick="startGlobalCall('video','${h.name}','${cObj.flag}')" title="Video Call">📹</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function renderGuildPage(){
+ const myG = getMyGuild();
+ const myCard = document.getElementById("myGuildCard");
+ if(myG){
+  myCard.innerHTML = `<div class="inv-header">
+   <div>
+    <span class="tag online">GUILD AKTIF</span>
+    <h2 style="margin-top:8px">[${myG.tag}] ${myG.name}</h2>
+    <p class="muted">${myG.motto}</p>
+    <small>Pemimpin: <b>${myG.leader}</b> · Anggota: <b>${myG.members} Hunter</b></small>
+   </div>
+   <div class="inv-actions">
+    <button class="success" onclick="startGlobalCall('video','Guild Voice/Video: ${myG.name}','🛡️')">📹 GUILD VIDEO CALL</button>
+    <button class="danger" onclick="leaveGuild()">KELUAR GUILD</button>
+   </div>
+  </div>`;
+ } else {
+  myCard.innerHTML = `<p class="muted" style="margin:0">Kamu belum bergabung dengan Guild mana pun. Pilih Guild di bawah atau dirikan Guild baru!</p>`;
+ }
+
+ document.getElementById("guildList").innerHTML = getAllGuilds().map(g=>{
+  const joined = myG && myG.id === g.id;
+  return `<div class="card holo">
+   <span class="tag">[${g.tag}] MIN LV ${g.minLv}</span>
+   <h2>${g.name}</h2>
+   <p>${g.motto}</p>
+   <p class="muted">Leader: <b>${g.leader}</b> · ${g.members} Anggota</p>
+   <button class="primary" onclick="joinGuild('${g.id}')" ${joined?"disabled":""}>${joined?"SUDAH BERGABUNG":"GABUNG GUILD"}</button>
+  </div>`;
+ }).join("");
+}
+
+function renderFriendsPage(){
+ const reqs = data.social.friendRequests || [];
+ document.getElementById("reqCount").textContent = reqs.length;
+ document.getElementById("friendRequestsList").innerHTML = reqs.length ? reqs.map(r=>{
+  const cObj = getCountryObj(r.country);
+  return `<div class="item">
+   <div><b>${cObj.flag} ${r.name}</b> <span class="tag">Lv ${r.level}</span><p>ID: #${r.id} · Negara: ${cObj.name}</p></div>
+   <div class="inv-actions">
+    <button class="success" onclick="acceptFriendRequest('${r.id}')">TERIMA</button>
+    <button class="danger" onclick="declineFriendRequest('${r.id}')">TOLAK</button>
+   </div>
+  </div>`;
+ }).join("") : `<p class="muted">Tidak ada permintaan pertemanan baru.</p>`;
+
+ const myFriends = (data.social.friends || []).map(fid => getAllWorldHunters().find(h=>h.id===fid)).filter(Boolean);
+ document.getElementById("friendCount").textContent = myFriends.length;
+ document.getElementById("friendsList").innerHTML = myFriends.length ? myFriends.map(f=>{
+  const cObj = getCountryObj(f.country);
+  return `<div class="item">
+   <div>
+    <b>${cObj.flag} ${f.name}</b> <span class="tag">Lv ${f.level} · Rank ${computeRank(f.level)}</span>
+    <p>${cObj.name} · Guild: ${f.guild} · ${f.online?"🟢 Online":"⚪ Offline"}</p>
+   </div>
+   <div class="inv-actions">
+    <button onclick="openGiftModal('${f.id}')">🎁 Kirim Item</button>
+    <button onclick="startGlobalCall('voice','${f.name}','${cObj.flag}')">📞 Telpon</button>
+    <button class="primary" onclick="startGlobalCall('video','${f.name}','${cObj.flag}')">📹 Video Call</button>
+    <button class="danger" onclick="removeFriend('${f.id}')">Hapus</button>
+   </div>
+  </div>`;
+ }).join("") : `<p class="muted">Belum ada teman. Tambahkan teman dari Global Chat atau Leaderboard Negara!</p>`;
+}
+
+function renderCountryRanking(){
+ const filterSel = document.getElementById("rankingCountryFilter");
+ const selectedCountry = filterSel.value || "GLOBAL";
+ const myGuild = getMyGuild();
+
+ const meEntry = {
+  id: data.profile.hunterId,
+  name: data.profile.name + " (Kamu)",
+  country: data.profile.country,
+  level: data.level,
+  guild: myGuild ? myGuild.name : "Tanpa Guild",
+  isMe: true
+ };
+
+ let pool = [...getAllWorldHunters(), meEntry];
+ if(selectedCountry !== "GLOBAL"){
+  pool = pool.filter(x => x.country === selectedCountry);
+ }
+ pool.sort((a,b) => b.level - a.level);
+
+ const cTitle = selectedCountry === "GLOBAL" ? "PERINGKAT DUNIA (GLOBAL TOP HUNTERS)" : `PERINGKAT NASIONAL — ${getCountryObj(selectedCountry).flag} ${getCountryObj(selectedCountry).name.toUpperCase()}`;
+ document.getElementById("rankingTitle").textContent = cTitle;
+
+ const myIdx = pool.findIndex(x=>x.isMe);
+ document.getElementById("myCountryRankBadge").textContent = myIdx >= 0 ? `Peringkatmu: #${myIdx + 1}` : `Negaramu: ${getCountryObj(data.profile.country).name}`;
+
+ document.getElementById("rankingTableBody").innerHTML = pool.map((h, idx)=>{
+  const cObj = getCountryObj(h.country);
+  const rankBadge = computeRank(h.level);
+  const medal = idx===0?"🥇 #1":idx===1?"🥈 #2":idx===2?"🥉 #3":`#${idx+1}`;
+  const isFriend = data.social.friends.includes(h.id);
+  return `<tr class="${h.isMe?"rank-row-me":""}">
+   <td><b>${medal}</b></td>
+   <td>${h.name}</td>
+   <td>${cObj.flag} ${cObj.name}</td>
+   <td>${h.guild}</td>
+   <td><b>Lv ${h.level}</b></td>
+   <td><span class="tag">${rankBadge}</span></td>
+   <td>${h.isMe ? "<small class='muted'>Profil Kamu</small>" : `
+    <div class="inv-actions">
+     <button onclick="sendFriendRequest('${h.id}','${h.name}')" ${isFriend?"disabled":""}>${isFriend?"✓":"+Teman"}</button>
+     <button onclick="openGiftModal('${h.id}')">🎁</button>
+     <button onclick="startGlobalCall('video','${h.name}','${cObj.flag}')">📹</button>
+    </div>`}
+   </td>
+  </tr>`;
+ }).join("");
+}
+
+function populateCountryDropdowns(){
+ const profSel = document.getElementById("profileCountryInput");
+ if(profSel && !profSel.options.length){
+  profSel.innerHTML = COUNTRIES.map(c=>`<option value="${c.code}">${c.flag} ${c.name}</option>`).join("");
+ }
+ const rankSel = document.getElementById("rankingCountryFilter");
+ if(rankSel && !rankSel.options.length){
+  rankSel.innerHTML = `<option value="GLOBAL">🌍 Seluruh Dunia (Global)</option>` + COUNTRIES.map(c=>`<option value="${c.code}">${c.flag} ${c.name}</option>`).join("");
+ }
+}
+
+function render(){
+ populateCountryDropdowns();
+ checkHourlyReset(false);
+ const currentRank = computeRank(data.level);
+ data.rank = currentRank;
+ const activeM = getActiveMissions();
+ const hideSensitive = data.security && data.security.hideSensitive;
+
+ const pName = (data.profile && data.profile.name) || "PLAYER";
+ const pCountry = getCountryObj(data.profile.country);
+ const pAvatar = (data.profile && data.profile.avatar) || DEFAULT_AVATAR;
+ const myG = getMyGuild();
+
+ document.getElementById("headerAvatar").src = pAvatar;
+ document.getElementById("profileAvatarPreview").src = pAvatar;
+ document.getElementById("headerPlayerName").textContent = hideSensitive ? "HUNTER ***" : pName.toUpperCase();
+ document.getElementById("headerFlag").textContent = pCountry.flag;
+ document.getElementById("dashPlayerName").textContent = pName.toUpperCase();
+ document.getElementById("dashFlag").textContent = pCountry.flag;
+
+ document.getElementById("profileNameStatus").textContent = `${pName} (#${data.profile.hunterId})`;
+ document.getElementById("profileCountryStatus").textContent = `${pCountry.flag} ${pCountry.name}`;
+ document.getElementById("profileGuildStatus").textContent = myG ? `[${myG.tag}] ${myG.name}` : "Belum bergabung Guild";
+ document.getElementById("profileIdTag").textContent = `HUNTER ID: #${data.profile.hunterId}`;
+
+ const nameInp = document.getElementById("profileNameInput");
+ if(document.activeElement !== nameInp) nameInp.value = pName;
+ const countryInp = document.getElementById("profileCountryInput");
+ if(document.activeElement !== countryInp) countryInp.value = data.profile.country;
+ const bioInp = document.getElementById("profileBioInput");
+ if(document.activeElement !== bioInp) bioInp.value = data.profile.bio || "";
+ document.getElementById("profileVisibilityInput").value = data.profile.visibility || "public";
+ document.getElementById("privacyHideToggle").checked = !!hideSensitive;
+ document.getElementById("privacyGuardToggle").checked = data.security.resetGuard !== false;
+
+ document.getElementById("level").textContent = data.level;
+ document.getElementById("gold").textContent = hideSensitive ? "••••••" : data.gold.toLocaleString("id-ID");
+ const marketGoldEl = document.getElementById("marketGold");
+ if(marketGoldEl) marketGoldEl.textContent = data.gold.toLocaleString("id-ID");
+
+ document.getElementById("rank").textContent = currentRank;
+ document.getElementById("rankTop").textContent = "RANK "+currentRank;
+ document.getElementById("rankInfo").textContent = nextRankHint(data.level);
+ document.getElementById("sp").textContent = data.sp;
+ document.getElementById("skillPoints").textContent = data.sp;
+ document.getElementById("expText").textContent = data.exp.toLocaleString("id-ID")+" / "+(data.level*100).toLocaleString("id-ID")+" EXP";
+ document.getElementById("expBar").style.width = Math.min(100,(data.exp/(data.level*100)*100))+"%";
+
+ document.getElementById("stamina").textContent = data.stamina;
+ document.getElementById("staminaBar").style.width = Math.min(100, data.stamina)+"%";
+ document.getElementById("mana").textContent = `${data.mana.toLocaleString("id-ID")} / ${data.maxMana.toLocaleString("id-ID")}`;
+ document.getElementById("manaBar").style.width = Math.min(100, (data.mana / Math.max(1, data.maxMana)) * 100)+"%";
+
+ document.getElementById("announcement").textContent = announcement;
+
+ document.getElementById("daily").innerHTML = activeM.daily.map(questHTML).join("");
+ document.getElementById("weekly").innerHTML = activeM.weekly.map(questHTML).join("");
+ document.getElementById("side").innerHTML = activeM.side.map(questHTML).join("");
+ document.getElementById("legendary").innerHTML = activeM.legendary.map(questHTML).join("");
+ document.getElementById("dashQuest").innerHTML = activeM.daily.slice(0,3).map(questHTML).join("");
+
+ document.getElementById("dungeonList").innerHTML = dungeons.map((x,i)=>{
+  const rExp=Math.max(x[2],1000), rGold=Math.max(x[3],10000);
+  const cleared=data.done.includes("dungeon"+i);
+  return `<div class="card holo"><span class="tag">DUNGEON ${i+1}</span><h2>${x[0]}</h2><p>${x[1]}</p><p class="reward">+${rExp.toLocaleString("id-ID")} EXP · +${rGold.toLocaleString("id-ID")} GOLD</p><button onclick="complete('dungeon${i}','${x[0]}',${rExp},${rGold})" ${cleared?"disabled":""}>${cleared?"CLEARED":"ENTER DUNGEON"}</button></div>`;
+ }).join("");
+
+ document.getElementById("bossList").innerHTML = bosses.map((x,i)=>{
+  const rExp=Math.max(x[2],1000), rGold=Math.max(x[3],10000);
+  const defeated=data.done.includes("boss"+i);
+  return `<div class="card holo"><span class="tag">BOSS ${i+1}</span><h2>${x[0]}</h2><p>${x[1]}</p><p class="reward">+${rExp.toLocaleString("id-ID")} EXP · +${rGold.toLocaleString("id-ID")} GOLD</p><button onclick="complete('boss${i}','${x[0]}',${rExp},${rGold})" ${defeated?"disabled":""}>${defeated?"DEFEATED":"CHALLENGE BOSS"}</button></div>`;
+ }).join("");
+
+ document.getElementById("skillList").innerHTML = skills.map((x,i)=>`<div class="card holo"><span class="tag">SKILL</span><h2>${x[0]}</h2><p>${x[1]}</p><p>Cost: ${x[2]} SP</p><button onclick="buySkill(${i})" ${data.skills.includes(i)||data.sp<x[2]?"disabled":""}>${data.skills.includes(i)?"UNLOCKED":"UNLOCK SKILL"}</button></div>`).join("");
+
+ document.getElementById("points").textContent = data.points;
+ const noPoints = data.points < 1;
+ document.getElementById("autoBalanceBtn").disabled = noPoints;
+ document.getElementById("autoWarriorBtn").disabled = noPoints;
+ document.getElementById("autoMageBtn").disabled = noPoints;
+ document.getElementById("autoRandomBtn").disabled = noPoints;
+
+ document.getElementById("attributeList").innerHTML = Object.entries(data.stats).map(([k,v])=>`<div class="item"><div><b>${k}</b><p>Nilai atribut</p></div><b>${v}</b><button onclick="upgrade('${k}')" ${data.points<1?"disabled":""}>+1</button></div>`).join("");
+ document.getElementById("profileLevel").textContent = data.level;
+ document.getElementById("profileRank").textContent = currentRank;
+ const profMana = document.getElementById("profileMana");
+ if(profMana) profMana.textContent = `${data.mana.toLocaleString("id-ID")} / ${data.maxMana.toLocaleString("id-ID")}`;
+ document.getElementById("completed").textContent = data.completed;
+ document.getElementById("streak").textContent = data.streak;
+
+ document.getElementById("useAllBtn").disabled = data.inventory.length === 0;
+ if(!data.inventory.length){
+  document.getElementById("inventoryList").innerHTML = `<p class="muted">Belum ada item di inventory.</p>`;
+ } else {
+  const counts = {};
+  data.inventory.forEach((itemName, idx)=>{
+   if(!counts[itemName]) counts[itemName] = {count:0, firstIdx:idx};
+   counts[itemName].count++;
+  });
+  document.getElementById("inventoryList").innerHTML = Object.entries(counts).map(([name, info])=>`
+   <div class="item">
+    <div>
+     <b>${name} <span class="tag">x${info.count}</span></b>
+     <p>Item tersimpan di SYSTEM STAR</p>
+    </div>
+    <div class="inv-actions">
+     <button onclick="useItem(${info.firstIdx})">USE (1)</button>
+     <button onclick="openGiftModal('')">🎁 KIRIM</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ document.getElementById("shopList").innerHTML = items.map((x,i)=>{
+  const q = buyQty[i] || 1;
+  const total = x[2] * q;
+  const remGold = data.gold - total;
+  const isDelevel = x[3] === "delevel";
+  const remText = remGold >= 0
+   ? `Sisa Gold Nanti: <b class="gold-text">${remGold.toLocaleString("id-ID")} GOLD</b>`
+   : `<span style="color:var(--red)">Gold kurang ${Math.abs(remGold).toLocaleString("id-ID")} GOLD</span>`;
+  return `<div class="card holo">
+   <span class="tag ${isDelevel ? "cursed" : ""}">${isDelevel ? "CURSED POTION" : "ITEM SHOP"}</span>
+   <h2>${x[0]}</h2>
+   <p>${x[1]}</p>
+   <p class="reward">Harga Satuan: ${x[2].toLocaleString("id-ID")} GOLD</p>
+   <div class="qty-box">
+    <button class="qty-btn" onclick="adjustQty(${i},-1)">-</button>
+    <input id="qtyInput-${i}" class="qty-input" type="number" min="1" value="${q}" onchange="setQty(${i},this.value)">
+    <button class="qty-btn" onclick="adjustQty(${i},1)">+</button>
+    <button class="qty-btn" onclick="setQty(${i},5)">x5</button>
+    <button class="qty-btn" onclick="setQty(${i},10)">x10</button>
+   </div>
+   <p id="totalPrice-${i}" class="muted" style="margin:4px 0">Total Harga: ${total.toLocaleString("id-ID")} GOLD</p>
+   <p id="remGold-${i}" class="muted" style="margin:4px 0 12px">${remText}</p>
+   <button id="buyBtn-${i}" class="${isDelevel ? "danger" : "primary"}" onclick="buyItem(${i})" ${data.gold<total?"disabled":""}>BUY (${q}x)</button>
+  </div>`;
+ }).join("");
+
+ renderGlobalChat();
+ renderGuildPage();
+ renderFriendsPage();
+ renderCountryRanking();
+
+ document.getElementById("npcList").innerHTML = [["Elder Orion","Guild Master","Selesaikan quest untuk meningkatkan reputasimu."],["Mira","Skill Instructor","Kembangkan kemampuan melalui latihan."],["Kael","Dungeon Guide","Setiap tantangan adalah kesempatan berkembang."]].map(x=>`<div class="card holo"><span class="tag">NPC</span><h2>${x[0]}</h2><small>${x[1]}</small><p>${x[2]}</p><button onclick="talk('${x[0]}')">INTERACT</button></div>`).join("");
+
+ const ach = [
+  ["First Step",data.completed>=1],
+  ["Quest Hunter",data.completed>=5],
+  ["Global Socializer",data.social.friends.length>=2],
+  ["Guild Member",!!data.social.guildId],
+  ["Rank F Awakening",data.level>=20],
+  ["Rank S Hunter",data.level>=100],
+  ["Star Monarch",data.level>=500]
+ ];
+ document.getElementById("achievementList").innerHTML = ach.map(x=>`<div class="card holo"><span class="tag">ACHIEVEMENT</span><h2>${x[0]}</h2><p>${x[1]?"<span class='reward'>UNLOCKED</span>":"<span class='muted'>LOCKED</span>"}</p></div>`).join("");
+
+ document.getElementById("historyList").innerHTML = data.history.length
+  ? data.history.map(x=>`<div class="item"><div><b>${x.name}</b><p>${x.date}</p></div><span class="reward">+${Number(x.exp).toLocaleString("id-ID")} EXP · +${Number(x.gold || 0).toLocaleString("id-ID")} GOLD</span></div>`).join("")
+  : "Belum ada riwayat.";
+}
+
+function buySkill(i){let cost=skills[i][2];if(data.sp<cost||data.skills.includes(i))return;data.sp-=cost;data.skills.push(i);announce("Skill "+skills[i][0]+" berhasil dibuka!");save()}
+function upgrade(k){if(data.points<1)return;data.points--;data.stats[k]++;save()}
+function talk(n){announce(n+" berkata: Teruslah berkembang di SYSTEM STAR, Player.");alert(n+": Semangat! Setiap langkah kecil membawamu lebih dekat ke Rank STAR MONARCH.");save()}
+function exportData(){
+ let a=document.createElement("a"),b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ a.href=URL.createObjectURL(b);a.download="system-star-global-save.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+ let f=e.target.files[0];if(!f)return;
+ let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v.stats||!Array.isArray(v.done))throw Error();data={...structuredClone(fresh),...v};data.hp=Infinity;save();alert("Save SYSTEM STAR berhasil diimpor.")}catch(err){alert("File save tidak valid.")}};r.readAsText(f);
+}
+function resetGame(){
+ if(data.security && data.security.pin){
+  const checkPin = prompt("Masukkan PIN Keamanan untuk mereset data:");
+  if(checkPin !== data.security.pin){
+   alert("PIN salah! Reset dibatalkan.");
+   return;
+  }
+ }
+ if(!confirm("Hapus seluruh progres SYSTEM STAR?")) return;
+ if(data.security && data.security.resetGuard){
+  if(!confirm("PERINGATAN TERAKHIR: Semua Level, Rank, dan Profil akan hilang. Yakin lanjutkan?")) return;
+ }
+ data=structuredClone(fresh);
+ announcement="SYSTEM STAR telah direset.";
+ save();
+}
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ openTab(b.dataset.page);
+}));
+
+if(data.lastDay!==day()){
+ data.streak=data.lastDay===new Date(Date.now()-86400000).toLocaleDateString("en-CA")?data.streak+1:1;
+ data.lastDay=day();
+}
+
+function updateTimers(){
+ const now = new Date();
+ document.getElementById("clock").textContent = now.toLocaleTimeString("id-ID");
+ const remSec = 3600 - (now.getMinutes() * 60 + now.getSeconds());
+ const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+ const ss = String(remSec % 60).padStart(2, "0");
+ const label = `Reset dalam: ${mm}:${ss}`;
+ const t1 = document.getElementById("dashResetTimer");
+ const t2 = document.getElementById("questResetTimer");
+ if(t1) t1.textContent = label;
+ if(t2) t2.textContent = label;
+
+ if(data.missionHourKey !== currentHourKey()){
+  checkHourlyReset(false);
+  announce("Waktu 1 jam berlalu! Daftar misi baru telah tersedia.");
+  save();
+ }
+}
+
+setInterval(updateTimers, 1000);
+checkHourlyReset(false);
+updateTimers();
+render();
+save();
+</script>
+</body>
+</html>
